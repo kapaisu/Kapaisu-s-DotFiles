@@ -4,46 +4,68 @@
 </picture>
 
 <br>
+<br>
 
 Hyprland on Arch, set in ink. Black paper, grey type, and one white mark wherever your attention should go.
 
-<img alt="the ink desktop" src="assets/readme/desktop.png" width="100%">
+<br>
+
+<img alt="the desktop sheet with a large clock and an ssh host key randomart" src="assets/readme/sheet.png" width="100%">
+
+<br>
+<br>
+
+## the bar
+
+Written in [quickshell](https://quickshell.org). It floats as a row of black islands, and every island has one job.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/bar-dark.svg">
+  <img alt="the bar with each island labelled" src="assets/readme/bar-light.svg" width="100%">
+</picture>
+
+<dl>
+  <dt>workspaces</dt>
+  <dd>A tick for each open window. The white pill stretches like liquid when you switch: the front edge leaves first and the back edge catches up.</dd>
+  <dt>clock</dt>
+  <dd>Ticking seconds, the date and UTC. When music plays, a small visualiser and the track slide in front of it.</dd>
+  <dt>metrics</dt>
+  <dd>Live CPU bars and a network sparkline.</dd>
+  <dt>tunnel</dt>
+  <dd>VPN relay, ping, firewall state and open ports. The border turns red while anything is exposed.</dd>
+  <dt>status</dt>
+  <dd>Wi-Fi with the network name masked, Bluetooth and volume. Click it for the control panel.</dd>
+</dl>
 
 <br>
 
-## ink
+## the sheet
 
-The bar is written in [quickshell](https://quickshell.org), not waybar. It floats as a row of black islands with the wallpaper showing through the gaps, and every island has one job.
+The desktop itself is a live sheet. Every screen gets the big clock and the randomart of the machine's SSH host key. The main screen also gets CPU history, network, the VPN tunnel drawn as moving packets, open ports, disk, memory and a cava visualiser.
 
-<table>
-  <tr><td><b>workspaces</b></td><td>numbered slots with a tick for each open window. The white pill stretches like liquid when you switch: the front edge leaves first and the back edge catches up.</td></tr>
-  <tr><td><b>clock</b></td><td>time with ticking seconds, the date and UTC. When music plays, a small visualiser and the track slide in front of it.</td></tr>
-  <tr><td><b>metrics</b></td><td>live CPU bars and a network sparkline.</td></tr>
-  <tr><td><b>tunnel</b></td><td>VPN relay and ping, firewall state and open ports. The border turns red while anything is exposed.</td></tr>
-  <tr><td><b>status</b></td><td>Wi-Fi with the network name masked, Bluetooth and volume. Click it for the control panel.</td></tr>
-  <tr><td><b>tray</b></td><td>running apps, then the unread count on its own.</td></tr>
-</table>
+<img alt="cpu history, one column per second" src="assets/readme/cpu.png" width="100%">
 
-Behind the windows sits a desktop sheet with CPU, network, the tunnel drawn as moving packets, exposure, disk, memory and a cava visualiser. `SUPER + SPACE` opens the app grid.
+<br>
+
+## the launcher
+
+<kbd>SUPER</kbd> <kbd>SPACE</kbd> opens every app as a curved row of cards. Type to search, use the arrows to turn it, press enter to launch.
+
+<img alt="the launcher carousel" src="assets/readme/launcher.png" width="100%">
+
+<br>
 
 ## themes
 
-ink is the default. Five more swap in live, with no restart:
+ink is the default. Five more swap in live, and one command moves Hyprland, the bar, kitty, swaync, rofi, fastfetch and hyprlock together.
+
+<img alt="six theme specimens" src="assets/readme/themes.svg" width="100%">
 
 ```sh
-~/.config/waybar/scripts/theme-switch.sh ink
+~/.config/waybar/scripts/theme-switch.sh redhat
 ```
 
-<table>
-  <tr><td><code>ink</code></td><td>monochrome, IBM Plex Mono, the quickshell bar</td></tr>
-  <tr><td><code>blackbox</code></td><td>pure black with boxed terminal panels and a wallpaper rendered from a hexdump of the running kernel</td></tr>
-  <tr><td><code>redhat</code></td><td>near black with a single red accent, set in Red Hat type</td></tr>
-  <tr><td><code>space</code></td><td>warm grey borders and soft gruvbox tones</td></tr>
-  <tr><td><code>macchiato</code></td><td>Catppuccin Macchiato with waybar</td></tr>
-  <tr><td><code>matrix</code></td><td>red on black</td></tr>
-</table>
-
-One command moves Hyprland, the bar, kitty, swaync, rofi, fastfetch and hyprlock together.
+<br>
 
 ## install
 
@@ -55,34 +77,38 @@ cd ~/my-hyprland-dotfiles
 bash install.sh
 ```
 
-The installer pulls the packages in `packages-core.txt`, asks about kitty, zsh and neovim, links every config into `~/.config`, copies the wallpapers and starts you on ink. Log out, then run `uwsm start hyprland`.
+The installer pulls `packages-core.txt`, asks about kitty, zsh and neovim, links every config into `~/.config`, copies the wallpapers and starts you on ink. Log out, then run `uwsm start hyprland`.
 
-Configs are symlinks, so edits in the repo apply right away. `bash uninstall.sh` removes only the links that point back into this repo.
+Configs are symlinks, so edits in the repo apply right away. `bash uninstall.sh` removes only the links that point back here.
+
+<br>
 
 ## keys
 
-<table>
-  <tr><td><code>SUPER + SPACE</code></td><td>launcher</td></tr>
-  <tr><td><code>SUPER + Z</code></td><td>terminal</td></tr>
-  <tr><td><code>SUPER + X</code></td><td>close window</td></tr>
-  <tr><td><code>SUPER + L</code></td><td>lock</td></tr>
-  <tr><td><code>SUPER + V</code></td><td>clipboard history</td></tr>
-  <tr><td><code>SUPER + N</code></td><td>notifications</td></tr>
-  <tr><td><code>SUPER + Q</code></td><td>screenshot, add <code>SHIFT</code> for a window or <code>ALT</code> for an area</td></tr>
-  <tr><td><code>SUPER + SHIFT + W</code></td><td>wallpaper picker</td></tr>
-  <tr><td><code>SUPER + I</code></td><td>every other bind</td></tr>
-</table>
+<kbd>SUPER</kbd> <kbd>SPACE</kbd> launcher<br>
+<kbd>SUPER</kbd> <kbd>Z</kbd> terminal<br>
+<kbd>SUPER</kbd> <kbd>X</kbd> close<br>
+<kbd>SUPER</kbd> <kbd>L</kbd> lock<br>
+<kbd>SUPER</kbd> <kbd>V</kbd> clipboard history<br>
+<kbd>SUPER</kbd> <kbd>N</kbd> notifications<br>
+<kbd>SUPER</kbd> <kbd>Q</kbd> screenshot, with <kbd>SHIFT</kbd> for a window or <kbd>ALT</kbd> for an area<br>
+<kbd>SUPER</kbd> <kbd>SHIFT</kbd> <kbd>W</kbd> wallpaper picker<br>
+<kbd>SUPER</kbd> <kbd>I</kbd> everything else
+
+<br>
 
 ## shatter
 
-`plugins/shatter` is a small Hyprland plugin. Closing a window cracks it from the cursor and throws the pieces off with spin and gravity. Dropping one window into another knocks the neighbour, and it springs back.
+`plugins/shatter` is a small Hyprland plugin. Closing a window cracks it from the cursor and throws the pieces off with spin and gravity. Drop one window into another and the neighbour gets knocked, then springs back.
 
 ```sh
 cd plugins/shatter && make
 hyprctl plugin load "$PWD/shatter.so"
 ```
 
-It loads at login. It is built against your Hyprland headers, so run `make` again after every Hyprland upgrade. Tune it with `close`, `impact`, `duration`, `force`, `gravity` and `impact_strength` under `plugin.shatter`.
+It loads at login and is built against your Hyprland headers, so run `make` again after every upgrade. Tune `close`, `impact`, `duration`, `force`, `gravity` and `impact_strength` under `plugin.shatter`.
+
+<br>
 
 ## layout
 
@@ -98,16 +124,25 @@ plugins/shatter/ the window shatter plugin
 assets/          wallpapers
 ```
 
+<br>
+
 ## when something breaks
 
-<table>
-  <tr><td>bar is missing</td><td><code>qs -c ink log</code></td></tr>
-  <tr><td>hyprland config errors</td><td><code>hyprctl configerrors</code></td></tr>
-  <tr><td>shatter will not load</td><td>rebuild it with <code>make</code> after a Hyprland update</td></tr>
-  <tr><td>icons show as boxes</td><td>install <code>ttf-ibm-plex</code> and a Nerd Font, then <code>fc-cache -f</code></td></tr>
-  <tr><td>neovim has no LSP</td><td>open <code>:Mason</code> and let it finish the first install</td></tr>
-</table>
+<dl>
+  <dt>the bar is missing</dt>
+  <dd><code>qs -c ink log</code></dd>
+  <dt>hyprland shows config errors</dt>
+  <dd><code>hyprctl configerrors</code></dd>
+  <dt>shatter will not load</dt>
+  <dd>Rebuild it with <code>make</code> after a Hyprland update.</dd>
+  <dt>icons show as boxes</dt>
+  <dd>Install <code>ttf-ibm-plex</code> and a Nerd Font, then <code>fc-cache -f</code>.</dd>
+  <dt>neovim has no LSP</dt>
+  <dd>Open <code>:Mason</code> and let the first install finish.</dd>
+</dl>
 
 <br>
 
-<sub>Apache 2.0, see <a href="LICENSE">LICENSE</a>.</sub>
+<img alt="" src="assets/readme/cava.png" width="320">
+
+<sub>kapaisu. Apache 2.0, see <a href="LICENSE">LICENSE</a>.</sub>
