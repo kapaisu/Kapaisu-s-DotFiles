@@ -1,0 +1,35 @@
+* {
+    font-family: "IBM Plex Mono";
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window {
+    background-color: rgba(0, 0, 0, 0.96);
+}
+
+button {
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: #5c5c5c;
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0 18px;
+    outline: none;
+    transition: color 120ms ease-out, border-color 120ms ease-out;
+}
+
+button:hover,
+button:focus {
+    background-color: transparent;
+    color: #ffffff;
+    border-bottom-color: #ff2e3e;
+}
+
+#shutdown:hover,
+#shutdown:focus {
+    color: #ff2e3e;
+}

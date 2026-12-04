@@ -1,0 +1,35 @@
+* {
+    font-family: "Red Hat Display";
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window {
+    background-color: rgba(11, 11, 12, 0.96);
+}
+
+button {
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: #45454c;
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0 18px;
+    outline: none;
+    transition: color 120ms ease-out, border-color 120ms ease-out;
+}
+
+button:hover,
+button:focus {
+    background-color: transparent;
+    color: #f0f0f2;
+    border-bottom-color: #e8202a;
+}
+
+#shutdown:hover,
+#shutdown:focus {
+    color: #e8202a;
+}

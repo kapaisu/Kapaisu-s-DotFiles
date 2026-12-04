@@ -1,0 +1,32 @@
+configuration {
+    modi: "drun,window,clipboard:rofi-clipboard,emoji,calc";
+
+    show-icons: true;
+    drun-display-format: "{name}";
+    drun-match-fields: "name,generic,exec,categories,keywords";
+
+    window-format: "{w}  {c}  {t}";
+
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    case-sensitive: false;
+
+    display-drun:      "󰀻";
+    display-window:    "󰖯";
+    display-clipboard: "󰅇";
+    display-emoji:     "󰱨";
+    display-calc:      "󰃬";
+
+    hover-select:      true;
+    me-select-entry:   "MouseSecondary";
+    me-accept-entry:   "MousePrimary";
+
+    terminal: "kitty";
+
+    kb-mode-next:     "Shift+Right,Control+Tab";
+    kb-mode-previous: "Shift+Left,Control+ISO_Left_Tab";
+    kb-cancel:        "Escape";
+}
+
+@theme "launcher.rasi"

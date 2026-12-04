@@ -1,0 +1,137 @@
+configuration {
+    show-icons:          false;
+    display-drun:        "run";
+    display-window:      "win";
+    display-clipboard:   "clip";
+    display-emoji:       "glyph";
+    display-calc:        "calc";
+    drun-display-format: "{name}";
+}
+
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "IBM Plex Mono 12";
+}
+
+window {
+    transparency:     "real";
+    location:         center;
+    anchor:           center;
+    width:            620px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @accent;
+}
+
+mainbox {
+    children: [ "header", "inputbar", "listview", "footer" ];
+    spacing:  0px;
+}
+
+header {
+    expand:           false;
+    orientation:      horizontal;
+    children:         [ "textbox-title", "mode-switcher" ];
+    padding:          6px 12px;
+    background-color: @accent;
+}
+
+textbox-title {
+    expand:     true;
+    content:    "[ launcher ]";
+    text-color: #000000;
+    font:       "IBM Plex Mono Bold 11";
+}
+
+mode-switcher {
+    expand:      false;
+    orientation: horizontal;
+    spacing:     14px;
+}
+
+button {
+    expand:     false;
+    text-color: #00000099;
+    font:       "IBM Plex Mono Bold 11";
+}
+
+button selected {
+    text-color: #000000;
+}
+
+inputbar {
+    expand:   false;
+    children: [ "textbox-caret", "entry" ];
+    spacing:  8px;
+    padding:  12px 14px;
+    border:   0px 0px 1px 0px;
+    border-color: @surface;
+}
+
+textbox-caret {
+    expand:     false;
+    content:    ">";
+    text-color: @accent;
+    font:       "IBM Plex Mono Bold 12";
+}
+
+entry {
+    text-color:  @fg-hi;
+    placeholder: "";
+    cursor:      text;
+}
+
+listview {
+    lines:        10;
+    columns:      1;
+    fixed-height: true;
+    cycle:        true;
+    scrollbar:    false;
+    spacing:      0px;
+    padding:      6px 0px;
+}
+
+element {
+    padding:  5px 14px;
+    spacing:  12px;
+    cursor:   pointer;
+    children: [ "element-index", "element-text" ];
+}
+
+element-index {
+    text-color: inherit;
+}
+
+element normal.normal,
+element alternate.normal {
+    text-color: @fg-alt;
+}
+
+element selected.normal {
+    background-color: @bg-selected;
+    text-color:       #000000;
+}
+
+element-text {
+    text-color:     inherit;
+    highlight:      bold;
+    vertical-align: 0.5;
+}
+
+footer {
+    expand:       false;
+    orientation:  horizontal;
+    children:     [ "textbox-help" ];
+    padding:      6px 14px;
+    border:       1px 0px 0px 0px;
+    border-color: @surface;
+}
+
+textbox-help {
+    content:    "enter run   tab next mode   esc close";
+    text-color: @fg-dim;
+    font:       "IBM Plex Mono 10";
+}

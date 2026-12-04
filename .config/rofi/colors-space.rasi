@@ -1,0 +1,23 @@
+* {
+    bg          : #1d2021cc;
+    bg-alt      : #282828e0;
+    bg-selected : #3c3836e0;
+    surface     : #504945;
+
+    fg          : #ebdbb2;
+    fg-alt      : #d4be98;
+    fg-dim      : #7c6f64;
+
+    accent      : #c5b18d;
+    accent-dim  : #a89984;
+
+    urgent      : #ea6962;
+    warning     : #d8a657;
+
+    font-family : "Zpix";
+    font-size   : 12;
+
+    border-r         : 16px;
+    border-r-inner   : 12px;
+    border-r-element : 12px;
+}

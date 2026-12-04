@@ -1,0 +1,127 @@
+@import url("theme.css");
+
+* {
+    font-family: "IBM Plex Mono", "Symbols Nerd Font";
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border-bottom: 1px solid @line;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @line;
+}
+
+tooltip label {
+    color: @fg;
+}
+
+#custom-host,
+#workspaces,
+#window,
+#clock,
+#custom-vpn,
+#custom-net,
+#cpu,
+#memory,
+#custom-temp,
+#wireplumber,
+#custom-notify,
+#tray {
+    border: 1px solid @line;
+    margin: 4px 0 4px 4px;
+    padding: 0 9px;
+    background: @bg;
+}
+
+#custom-host {
+    margin-left: 6px;
+    color: @hi;
+    font-weight: 600;
+}
+
+#workspaces {
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @mute;
+    background: transparent;
+    border: none;
+}
+
+#workspaces button:not(.empty) {
+    color: @dim;
+}
+
+#workspaces button.visible {
+    color: @fg;
+}
+
+#workspaces button.active {
+    background: @red;
+    color: @bg;
+    font-weight: 700;
+}
+
+#workspaces button:hover {
+    background: @bg2;
+    color: @hi;
+}
+
+#window {
+    color: @dim;
+}
+
+window#waybar.empty #window {
+    border-color: transparent;
+    color: transparent;
+}
+
+#clock {
+    color: @hi;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 0 14px;
+    margin-left: 0;
+}
+
+#custom-notify.notification,
+#custom-notify.dnd-notification {
+    color: @red;
+}
+
+#custom-net,
+#cpu {
+    color: @red;
+}
+
+#custom-vpn.off,
+#cpu.critical,
+#memory.critical,
+#custom-temp.critical,
+#custom-temp.hot {
+    background: @red;
+    color: @bg;
+    border-color: @red;
+}
+
+#tray {
+    margin-right: 6px;
+}
+
+#tray menu {
+    background: @bg;
+    border: 1px solid @line;
+    color: @fg;
+}

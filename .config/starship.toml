@@ -1,0 +1,80 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+format = """[┌──](red)$username$hostname[\\)-\\[](red)$directory[\\]](red)([─\\[](red)$git_branch$git_state$git_status[\\]](red))([─\\[](red)$python$container[\\]](red))$cmd_duration$status
+[└─](red)$jobs$character"""
+
+[username]
+show_always = true
+style_user = "bold white"
+style_root = "bold red"
+format = "[\\(](red)[$user]($style)"
+
+[hostname]
+ssh_only = false
+ssh_symbol = ""
+style = "bold white"
+format = "[㉿](red)[$hostname]($style)"
+
+[directory]
+style = "bold white"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = ".../"
+read_only = " ro"
+read_only_style = "red"
+format = "[$path]($style)[$read_only]($read_only_style)"
+
+[git_branch]
+symbol = ""
+style = "#8a8a8a"
+format = "[$branch]($style)"
+
+[git_state]
+style = "red"
+format = "[ $state $progress_current/$progress_total]($style)"
+
+[git_status]
+style = "red"
+format = "([ $all_status$ahead_behind]($style))"
+conflicted = "!"
+ahead = "^$count"
+behind = "v$count"
+diverged = "^$ahead_count v$behind_count"
+untracked = "?"
+stashed = "s"
+modified = "*"
+staged = "+"
+renamed = "r"
+deleted = "x"
+
+[python]
+detect_extensions = []
+detect_files = []
+style = "#8a8a8a"
+format = "[venv:$virtualenv]($style)"
+
+[container]
+style = "red"
+format = "[$name]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "#5c5c5c"
+format = "[ $duration]($style)"
+
+[status]
+disabled = false
+symbol = ""
+style = "bold red"
+format = "[ ✗ $status]($style)"
+
+[jobs]
+symbol = "&"
+style = "#8a8a8a"
+format = "[$symbol$number]($style)"
+
+[character]
+success_symbol = "[\\$](bold white)"
+error_symbol = "[\\$](bold red)"
+vimcmd_symbol = "[:](bold white)"

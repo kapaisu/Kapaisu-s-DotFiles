@@ -1,0 +1,116 @@
+@import url("theme.css");
+
+* {
+    font-family: "IBM Plex Mono", "Symbols Nerd Font";
+    font-size: 13px;
+    font-weight: 400;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg;
+    color: @dim;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @line;
+    border-radius: 6px;
+}
+
+tooltip label {
+    color: @fg;
+}
+
+#custom-host,
+#workspaces,
+#window,
+#cpu,
+#custom-net,
+#custom-wg,
+#custom-fw,
+#custom-open,
+#wireplumber,
+#custom-notify,
+#clock,
+#tray {
+    padding: 0 12px;
+    background: transparent;
+    color: @dim;
+}
+
+#custom-host {
+    padding-left: 22px;
+    color: @hi;
+    font-weight: 600;
+}
+
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: @mute;
+    background: transparent;
+}
+
+#workspaces button:not(.empty) {
+    color: @dim;
+}
+
+#workspaces button.active {
+    color: @hi;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    color: @hi;
+}
+
+#window {
+    color: @mute;
+}
+
+#cpu,
+#custom-net {
+    color: @hi;
+}
+
+#cpu.critical,
+#custom-wg.bad,
+#custom-fw.bad,
+#custom-open.bad {
+    color: @red;
+}
+
+#custom-notify.notification,
+#custom-notify.dnd-notification {
+    color: @hi;
+}
+
+#clock {
+    color: @hi;
+    font-weight: 600;
+    padding-right: 22px;
+}
+
+#clock.utc {
+    font-weight: 400;
+    color: @dim;
+    padding-right: 12px;
+}
+
+#tray {
+    padding-right: 22px;
+}
+
+#tray menu {
+    background: @bg;
+    border: 1px solid @line;
+    color: @fg;
+}

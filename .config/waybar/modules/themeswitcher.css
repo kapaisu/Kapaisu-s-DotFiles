@@ -1,0 +1,19 @@
+#notify {
+  background: transparent;
+  padding: 0 2px;
+  margin: 4px 0;
+}
+
+#custom-theme-macchiato,
+#custom-theme-hacker {
+  background: transparent;
+  margin: 0;
+  border-radius: 0;
+  padding: 2px 8px;
+}
+
+#custom-theme-macchiato        { color: @lavender; opacity: 0.7; }
+#custom-theme-macchiato:hover  { opacity: 1.0; }
+
+#custom-theme-hacker           { color: @green; opacity: 0.7; }
+#custom-theme-hacker:hover     { opacity: 1.0; }

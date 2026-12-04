@@ -1,0 +1,103 @@
+@import url("theme.css");
+@import url("state.css");
+
+* {
+    font-family: "Nimbus Sans Narrow", "Symbols Nerd Font";
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @banner-bg;
+    color: @banner-fg;
+}
+
+tooltip {
+    background: @paper2;
+    border: 1px solid @rule;
+}
+
+tooltip label {
+    color: @bone;
+    font-family: "IBM Plex Mono";
+    font-weight: normal;
+    letter-spacing: 0;
+    padding: 2px 4px;
+}
+
+#workspaces button {
+    padding: 0 7px;
+    color: alpha(@banner-fg, 0.45);
+    background: transparent;
+}
+
+#workspaces button.visible {
+    color: alpha(@banner-fg, 0.8);
+}
+
+#workspaces button.active {
+    color: @banner-fg;
+    background: alpha(@paper, 0.28);
+}
+
+#workspaces button.urgent {
+    background: @banner-fg;
+    color: @banner-bg;
+}
+
+#workspaces button:hover {
+    background: alpha(@paper, 0.18);
+    color: @banner-fg;
+}
+
+#workspaces {
+    padding-left: 6px;
+}
+
+#custom-marking {
+    font-size: 12.5px;
+    letter-spacing: 3px;
+}
+
+#custom-dtg {
+    padding: 0 14px;
+    font-family: "IBM Plex Mono";
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+#cpu,
+#memory,
+#custom-alerts,
+#wireplumber,
+#custom-notify {
+    padding: 0 7px;
+}
+
+#cpu:first-child {
+    padding-left: 14px;
+}
+
+#tray {
+    background: @paper;
+    padding: 0 10px;
+}
+
+#tray menu {
+    background: @paper2;
+    border: 1px solid @rule;
+    color: @bone;
+    letter-spacing: 0;
+    font-family: "IBM Plex Mono";
+    font-weight: normal;
+}
+
+#tray menu menuitem:hover {
+    background: @paper3;
+}

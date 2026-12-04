@@ -1,0 +1,34 @@
+#privacy {
+  background: alpha(@accent-critical, 0.45);
+  color: @accent-critical;
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+#privacy item.audio-in    { color: @accent-critical; }
+#privacy item.screenshare { color: @accent-warning; }
+#privacy item.audio-out   { color: @accent-good; }
+
+#custom-vpn {
+  color: @accent-good;
+  background: alpha(@accent-good, 0.15);
+  min-width: 0;
+}
+
+#idle_inhibitor {
+  color: @text-dim;
+  padding: 2px 6px;
+  opacity: 0.55;
+}
+#idle_inhibitor.activated {
+  background: alpha(@accent-warning, 0.25);
+  color: @accent-warning;
+  opacity: 1;
+}
+
+#custom-weather { color: @sky; min-width: 0; }
+
+#custom-active-ip {
+  color: @accent-active;
+  font-weight: bold;
+  min-width: 0;
+}

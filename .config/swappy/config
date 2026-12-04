@@ -1,0 +1,11 @@
+[Default]
+save_dir=$HOME/Pictures
+save_filename_format=screenshot-area-%Y%m%d-%H%M%S.png
+show_panel=false
+line_size=3
+text_size=18
+text_font=Zpix
+paint_mode=rectangle
+early_exit=true
+fill_shape=false
+custom_color=rgba(212,190,152,1)

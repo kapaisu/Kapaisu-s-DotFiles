@@ -1,0 +1,79 @@
+{
+	"layer": "top",
+	"position": "top",
+	"height": 40,
+	"exclusive": true,
+	"passthrough": false,
+	"margin": "0px 0px 0px 0px",
+
+	"modules-left": ["hyprland/workspaces", "tray"],
+	"modules-center": ["image#spacebar"],
+	"modules-right": ["custom/cava", "mpris", "custom/random", "cpu", "clock"],
+
+	"cpu": {
+		"interval": 10,
+		"format-alt": "󰍛 {usage}%",
+		"format": "{icon0}{icon1}{icon2}{icon3}",
+		"format-icons": ["▏", "▎", "▍", "▌", "▋", "▊", "█", "█"]
+	},
+
+	"clock": {
+		"format": "{:%H:%M}",
+		"format-alt": "{:%H:%M  %b %Y}",
+		"tooltip-format": "{calendar}"
+	},
+
+	"hyprland/workspaces": {
+		"format": "{icon}",
+		"on-click": "activate",
+		"format-icons": {
+			"1": "一",
+			"2": "二",
+			"3": "三",
+			"4": "四",
+			"5": "五",
+			"6": "六",
+			"7": "七",
+			"8": "八",
+			"9": "九",
+			"10": "十"
+		},
+		"sort-by-number": true
+	},
+
+	"tray": {
+		"icon-size": 18,
+		"spacing": 12,
+		"show-passive-items": true
+	},
+
+	"custom/cava": {
+		"exec": "~/.config/waybar/scripts/cava.sh",
+		"format": "{}",
+		"tooltip": false
+	},
+
+	"mpris": {
+		"player": "spotify",
+		"format": "{artist} - {title}",
+		"format-paused": "{artist} - {title}",
+		"max-length": 40,
+		"interval": 1,
+		"tooltip": false,
+		"on-click": "playerctl -p spotify play-pause",
+		"on-scroll-up": "playerctl -p spotify next",
+		"on-scroll-down": "playerctl -p spotify previous"
+	},
+
+	"custom/random": {
+		"format": "{}",
+		"exec": "~/.config/waybar/scripts/space-text.sh",
+		"interval": 4,
+		"tooltip": false
+	},
+
+	"image#spacebar": {
+		"exec": "echo",
+		"interval": 86400
+	}
+}

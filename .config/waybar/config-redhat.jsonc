@@ -1,0 +1,111 @@
+[
+  {
+    "name": "header",
+    "layer": "top",
+    "position": "top",
+    "height": 22,
+    "spacing": 0,
+    "exclusive": true,
+    "fixed-center": true,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["custom/marking"],
+    "modules-right": ["custom/dtg"],
+
+    "hyprland/workspaces": {
+      "format": "{id}",
+      "on-click": "activate",
+      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+      "sort-by-number": true,
+      "show-special": false
+    },
+
+    "custom/marking": {
+      "exec": "~/.config/waybar/scripts/marking.sh",
+      "return-type": "json",
+      "interval": 4,
+      "on-click": "mullvad-vpn"
+    },
+
+    "custom/dtg": {
+      "exec": "~/.config/waybar/scripts/dtg.sh",
+      "return-type": "json",
+      "interval": 5
+    }
+  },
+  {
+    "name": "footer",
+    "layer": "top",
+    "position": "bottom",
+    "height": 22,
+    "spacing": 0,
+    "exclusive": true,
+    "fixed-center": true,
+
+    "modules-left": ["cpu", "memory", "custom/alerts", "wireplumber", "custom/notify"],
+    "modules-center": ["custom/marking"],
+    "modules-right": ["tray"],
+
+    "custom/marking": {
+      "exec": "~/.config/waybar/scripts/marking.sh",
+      "return-type": "json",
+      "interval": 4,
+      "on-click": "mullvad-vpn"
+    },
+
+    "cpu": {
+      "interval": 3,
+      "format": "",
+      "format-critical": "CPU {usage}%",
+      "states": { "critical": 85 },
+      "on-click": "kitty --class floating-tool -e btop"
+    },
+
+    "memory": {
+      "interval": 5,
+      "format": "",
+      "format-critical": "MEM {percentage}%",
+      "states": { "critical": 88 }
+    },
+
+    "custom/alerts": {
+      "exec": "~/.config/waybar/scripts/alerts.sh",
+      "return-type": "json",
+      "interval": 5
+    },
+
+    "wireplumber": {
+      "format": "",
+      "format-muted": "MUTED",
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "on-click-right": "pavucontrol",
+      "scroll-step": 2
+    },
+
+    "custom/notify": {
+      "exec": "swaync-client -swb",
+      "return-type": "json",
+      "format": "{icon}",
+      "format-icons": {
+        "none": "",
+        "notification": "MSG",
+        "dnd-none": "DND",
+        "dnd-notification": "DND MSG",
+        "inhibited-none": "",
+        "inhibited-notification": "MSG",
+        "dnd-inhibited-none": "DND",
+        "dnd-inhibited-notification": "DND MSG"
+      },
+      "on-click": "swaync-client -t -sw",
+      "on-click-right": "swaync-client -d -sw",
+      "tooltip": false
+    },
+
+    "tray": {
+      "icon-size": 13,
+      "spacing": 10,
+      "show-passive-items": true
+    }
+  }
+]

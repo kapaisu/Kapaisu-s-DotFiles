@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/sfondi")
+CURRENT_LINK="$HOME/.config/rofi/.current_wallpaper"
+THEME="$HOME/.config/rofi/wallpaper.rasi"
+
+apply_wall() {
+    local path="$1"
+    awww img "$path" --transition-type random --transition-fps 255 --transition-duration 0.8
+    ln -sf "$path" "$CURRENT_LINK"
+}
+
+if [[ "${1:-}" == "--restore" ]]; then
+    for _ in $(seq 50); do awww query >/dev/null 2>&1 && break; sleep 0.1; done
+    if [[ -f "$CURRENT_LINK" ]]; then
+        awww img "$(readlink -f "$CURRENT_LINK")" --transition-type none
+        exit 0
+    fi
+    set -- --random
+fi
+
+if [[ "${1:-}" == "--random" ]]; then
+    target=$(find "$WALL_DIR" -maxdepth 1 -type f \
+        \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+        | shuf -n1)
+    apply_wall "$target"
+    exit 0
+fi
+
+mapfile -d '' walls < <(find "$WALL_DIR" -maxdepth 1 -type f \
+    \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+    -print0 | sort -z)
+
+if [[ ${#walls[@]} -eq 0 ]]; then
+    notify-send "rofi-wallpaper" "Nessun wallpaper trovato in $WALL_DIR" --urgency=critical
+    exit 1
+fi
+
+chosen=$(
+    {
+        printf '󰑐  Random\x00icon\x1f%s\n' "${walls[RANDOM % ${#walls[@]}]}"
+        for f in "${walls[@]}"; do
+            printf '%s\x00icon\x1f%s\n' "$(basename "$f")" "$f"
+        done
+    } | rofi -dmenu -i \
+             -p "Wallpaper" \
+             -show-icons \
+             -theme "$THEME"
+) || exit 0
+
+[[ -z "$chosen" ]] && exit 0
+
+if [[ "$chosen" == "󰑐  Random" ]]; then
+    target="${walls[RANDOM % ${#walls[@]}]}"
+else
+    target="$WALL_DIR/$chosen"
+fi
+
+apply_wall "$target"

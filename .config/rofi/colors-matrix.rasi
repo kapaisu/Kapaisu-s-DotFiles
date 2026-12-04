@@ -1,0 +1,23 @@
+* {
+    bg          : #080000cc;
+    bg-alt      : #160404e0;
+    bg-selected : #1e0606e0;
+    surface     : #280808;
+
+    fg          : #cc3344;
+    fg-alt      : #aa3344;
+    fg-dim      : #6b2030;
+
+    accent      : #ff4455;
+    accent-dim  : #cc3344;
+
+    urgent      : #ffdd44;
+    warning     : #ff8040;
+
+    font-family : "JetBrainsMono Nerd Font";
+    font-size   : 12;
+
+    border-r         : 0px;
+    border-r-inner   : 0px;
+    border-r-element : 0px;
+}

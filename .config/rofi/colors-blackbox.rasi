@@ -1,0 +1,19 @@
+* {
+    bg          : #000000f2;
+    bg-alt      : #0a0a0a;
+    bg-selected : #ff2e3e;
+    surface     : #2a2a2a;
+    fg          : #d4d4d4;
+    fg-alt      : #8a8a8a;
+    fg-dim      : #5c5c5c;
+    fg-hi       : #ffffff;
+    accent      : #ff2e3e;
+    accent-dim  : #3a0a0f;
+    urgent      : #ff2e3e;
+    warning     : #e8c26a;
+    font-family : "IBM Plex Mono";
+    font-size   : 12;
+    border-r         : 0px;
+    border-r-inner   : 0px;
+    border-r-element : 0px;
+}

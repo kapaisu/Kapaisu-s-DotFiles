@@ -1,0 +1,109 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "spacing": 0,
+  "exclusive": true,
+  "fixed-center": true,
+
+  "modules-left": ["custom/host", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": [],
+  "modules-right": ["cpu", "custom/net", "custom/wg", "custom/fw", "custom/open", "wireplumber", "custom/notify", "clock#utc", "clock", "tray"],
+
+  "custom/host": {
+    "exec": "echo $USER@$(cat /etc/hostname)",
+    "interval": "once",
+    "tooltip": false
+  },
+
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate",
+    "sort-by-number": true
+  },
+
+  "hyprland/window": {
+    "format": "{class}",
+    "max-length": 40,
+    "separate-outputs": true
+  },
+
+  "cpu": {
+    "interval": 1,
+    "format": "<span color='#555555'>cpu</span> {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7}{icon8}{icon9}{icon10}{icon11}",
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "states": { "critical": 85 },
+    "on-click": "kitty --class floating-tool -e btop"
+  },
+
+  "custom/net": {
+    "exec": "~/.config/waybar/scripts/netgraph.sh",
+    "return-type": "json",
+    "format": "<span color='#555555'>rx</span> {}",
+    "on-click": "kitty --class floating-tool -e nmtui"
+  },
+
+  "custom/wg": {
+    "exec": "~/.config/waybar/scripts/ink-guard.sh wg",
+    "return-type": "json",
+    "interval": 5,
+    "format": "<span color='#555555'>wg0</span> {}",
+    "on-click": "mullvad-vpn"
+  },
+
+  "custom/fw": {
+    "exec": "~/.config/waybar/scripts/ink-guard.sh fw",
+    "return-type": "json",
+    "interval": 30,
+    "format": "<span color='#555555'>fw</span> {}"
+  },
+
+  "custom/open": {
+    "exec": "~/.config/waybar/scripts/ink-guard.sh open",
+    "return-type": "json",
+    "interval": 15,
+    "format": "<span color='#555555'>open</span> {}"
+  },
+
+  "wireplumber": {
+    "format": "<span color='#555555'>vol</span> {volume}",
+    "format-muted": "<span color='#555555'>vol</span> muted",
+    "scroll-step": 2,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+
+  "custom/notify": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "format": "<span color='#555555'>msg</span> {}",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "tooltip": false
+  },
+
+  "clock#utc": {
+    "interval": 30,
+    "timezone": "Etc/UTC",
+    "format": "<span color='#555555'>utc</span> {:%H:%M}",
+    "tooltip": false
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "{:%H:%M}",
+    "format-alt": "{:%A %d %B %H:%M:%S}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months":   "<span color='#ededed'>{}</span>",
+        "weekdays": "<span color='#555555'>{}</span>",
+        "days":     "<span color='#8a8a8a'>{}</span>",
+        "today":    "<span color='#ededed'><b>{}</b></span>"
+      }
+    }
+  },
+
+  "tray": { "icon-size": 14, "spacing": 10, "show-passive-items": true }
+}
